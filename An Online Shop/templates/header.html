@@ -1,0 +1,62 @@
+<nav class="navbar navbar-expand-lg sticky-top shadow-sm gradient-background">
+    <div class="container">
+
+        <!-- Logo -->
+        <a class="navbar-brand fw-bold text-white" href="{{ url_for('home') }}">
+            Zylo
+        </a>
+
+        <!-- Toggle (mobile) -->
+        <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            ☰
+        </button>
+
+        <!-- Links -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item mx-2">
+                    <a class="nav-link text-white" href="{{ url_for('home') }}">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item mx-2">
+                    <a class="nav-link text-white" href="{{ url_for('cart') }}">
+                        Cart
+                    </a>
+                </li>
+
+                <li class="nav-item mx-2">
+                    <a class="nav-link text-white" href="{{ url_for('orders') }}">
+                        Orders
+                    </a>
+                </li>
+
+                {% if not current_user.is_authenticated %}
+                <li class="nav-item mx-2">
+                    <a class="nav-link text-white" href="{{ url_for('login') }}">
+                        Login
+                    </a>
+                </li>
+
+                <li class="nav-item mx-2">
+                    <a class="nav-link text-white" href="{{ url_for('register') }}">
+                        Register
+                    </a>
+                </li>
+                {% endif %}
+
+                {% if current_user.is_authenticated %}
+                <li class="nav-item mx-2">
+                    <a class="nav-link text-white" href="{{ url_for('logout') }}">
+                        Log Out
+                    </a>
+                </li>
+                {% endif %}
+
+            </ul>
+        </div>
+
+    </div>
+</nav>

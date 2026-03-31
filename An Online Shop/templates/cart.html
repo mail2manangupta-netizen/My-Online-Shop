@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Zylo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+{% include 'header.html' %}
+
+<main class="main-content">
+    <div class="container py-5">
+
+        <h1 class="text-center mb-4">🛒 Your Cart</h1>
+
+        {% if cart_items %}
+
+        <div class="card cart-card shadow-sm p-4">
+
+            {% for item in cart_items %}
+            <div class="d-flex align-items-center mb-3 border-bottom pb-3">
+
+                <img src="{{ item.image }}" width="80" class="me-3 rounded">
+
+                <div class="flex-grow-1">
+                    <h5>{{ item.name }}</h5>
+                    <p>₹{{ item.price / 100 }}</p>
+                    <p class="text-muted">Qty: {{ item.quantity }}</p>
+                </div>
+                <form action="/remove-from-cart" method="POST">
+                    <input type="hidden" name="product_id" value="{{ item.id }}">
+                    <button class="btn btn-sm btn-outline-danger ms-auto">
+                        🗑️
+                    </button>
+                </form>
+            </div>
+            {% endfor %}
+
+            <h4 class="text-end">Total: ₹{{ total / 100 }}</h4>
+
+            <p class="text-warning text-center small">
+                ⚠️ Test Mode: No real payment will be charged.
+            </p>
+
+            <form action="/create-checkout-session" method="POST">
+                <button class="btn btn-success w-100 mt-3">Checkout 💳</button>
+            </form>
+
+        </div>
+
+        {% else %}
+
+        <div class="text-center">
+            <h3>Cart is empty 😢</h3>
+            <a href="/" class="btn btn-dark mt-3">Go Shopping</a>
+        </div>
+
+        {% endif %}
+
+    </div>
+</main>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

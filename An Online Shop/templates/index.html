@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Zylo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+{% include 'header.html' %}
+
+<main class="main-content">
+    <div class="container py-5">
+
+        <h1 class="text-center mb-5 fw-bold">🛒 Zylo</h1>
+
+        <div class="row g-4">
+
+            {% for product in products %}
+            <div class="col-md-4">
+
+                <div class="card product-card shadow-sm">
+                    <img src="{{ product.image }}" class="product-img w-100">
+
+                    <div class="card-body text-center d-flex flex-column">
+                        <h5>{{ product.name }}</h5>
+                        <p class="price">₹{{ product.price / 100 }}</p>
+
+                        <div class="mt-auto d-grid gap-2">
+                            <small class="text-muted">
+                                (Test payment only – no real money)
+                            </small>
+                            <form action="/create-checkout-session" method="POST">
+                                <input type="hidden" name="product_id" value="{{ product.id }}">
+                                <button class="btn btn-dark w-100">Buy Now 💳</button>
+                            </form>
+
+                            <form action="/add-to-cart" method="POST">
+                                <input type="hidden" name="product_id" value="{{ product.id }}">
+                                <button class="btn btn-outline-dark w-100">Add to Cart 🛒</button>
+                            </form>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</main>
+
+{% include 'footer.html' %}
+
+</body>
+</html>
